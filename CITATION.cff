@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software (thank you), please cite it as below (like a cool person would do!)"
+title: nvim-config
+authors:
+  - given-names: Giorgio
+    family-names: Colombo
+references:
+  - type: "software"
+    title: 
+    authors:
+      - given-names: Nicola
+        family-names: Leonardi
+    url: https://github.com/titanzero/dotfiles
+    commit: 3938f16
