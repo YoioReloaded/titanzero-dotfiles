@@ -1,0 +1,12 @@
+{
+  "build": {
+    "image": "nvim-config-devcontainer",
+    "dockerfile": "./Dockerfile",
+    "context": ".",
+    "args": {},
+    "target": "final"
+  },
+  "forwardPorts": [ 6666 ],
+  "overrideCommand": false
+}
+
