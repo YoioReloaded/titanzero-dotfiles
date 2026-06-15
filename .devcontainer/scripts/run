@@ -1,0 +1,32 @@
+#!/bin/sh
+
+set -euo pipefail
+
+CONTEXT_DIR="$(CD_PATH= cd -- "$(dirname -- "$0")/.." && pwd -P)"
+WORKSPACE_DIR="$(CD_PATH= cd -- "$CONTEXT_DIR/.." && pwd -P)"
+
+CONTAINER_PROVIDER="${1:-${CONTAINER_PROVIDER:-docker}}"
+SERVICE_PORT="${2:-${NVIM_SERVICE_PORT:-6666}}"
+
+echo "Running devcontainer using $CONTAINER_PROVIDER in context $CONTEXT_DIR"
+IMAGE_NAME='nvim-config-devcontainer'
+"$CONTAINER_PROVIDER" build \
+  --rm \
+  --target final \
+  --tag "$IMAGE_NAME" \
+  --file Dockerfile \
+  "$CONTEXT_DIR"
+
+echo "Using image $IMAGE_NAME to run a Neovim devcontainer"
+CONTAINER_ID=$( \
+"$CONTAINER_PROVIDER" run \
+  --detach \
+  --volume "${WORKSPACE_DIR}/:/workspaces/nvim-config/:rw" \
+  --workdir "/workspaces/nvim-config" \
+  --user 'nonroot' \
+  -p "127.0.0.1:${SERVICE_PORT}:6666/tcp" \
+  "$IMAGE_NAME" \
+)
+
+echo "The devcontaniner with id $CONTAINER_ID is running..."
+
