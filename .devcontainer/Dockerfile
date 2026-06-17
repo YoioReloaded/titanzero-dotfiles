@@ -18,7 +18,7 @@ RUN \
 
 # Required basic Neovim environment
 RUN \
-  apk add --no-cache neovim=0.12.2-r0
+  apk add --no-cache neovim=0.12.2-r0 neovim-doc=0.12.2-r0
 
 #
 # STAGE Final
