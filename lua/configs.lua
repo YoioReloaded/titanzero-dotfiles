@@ -50,3 +50,14 @@ g.loaded_node_provider    = 0
 g.loaded_perl_provider    = 0
 g.loaded_python3_provider = 0
 g.loaded_ruby_provider    = 0
+
+do
+  -- [[ Editing ]]
+
+  -- From: 'https://github.com/nvim-lua/kickstart.nvim/blob/f0a2108ed51547793c758d9318bad94f242b22e5/init.lua#L125'
+  -- Sync clipboard between OS and Neovim
+  --   Schedule the setting after `UiEnter` because it can increase startup-time.
+  --   Remove this option if you want your OS clipboard to remain independent.
+  -- See `:help 'clipboard'`
+  vim.schedule(function() vim.o.clipboard = 'unnamedplus' end)
+end
