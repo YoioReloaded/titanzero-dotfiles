@@ -20,6 +20,14 @@ maps(mode.edit.all, '<A-z>', function()
   notify_prop_on_off(vim.opt.wrap, 'Word wrap ')
 end, "Toggle word wrapping at line length")
 
+-- [[ Text editing ]]
+
+--- Indentation
+-- Indent in text
+--   This keybining allows to indent a block of selected lines to be indented in by one level.
+maps(mode.visual, '<Tab>', '>gv', "Indent selection in")
+maps(mode.visual, '<S-Tab>', '<gv', "Indent selection out")
+
 -- [[ Coding completion/definitions (LSP) ]]
 
 --- Refactoring
