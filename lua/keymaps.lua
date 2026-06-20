@@ -2,8 +2,9 @@ local map = function(mode, keys, cmd, desc)
   vim.keymap.set(mode, keys, cmd, { silent = true, desc = desc })
 end
 
--- Terminal
-map("t", "<Esc>", "<C-\\><C-n>", "Exit terminal mode")
+--- Exectue buffer chunks
+-- Source (execute) the whole buffer
+map("n", "<leader><leader>x", "<cmd>source %<CR>", "Source buffer")
 
 -- FzfLua files
 map("n", "<leader>ff", "<cmd>FzfLua files<cr>", "Find files")
